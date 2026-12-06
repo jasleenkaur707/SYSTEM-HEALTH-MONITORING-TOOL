@@ -1,224 +1,144 @@
-# Python System monotoring tool
+# System Health Monitoring Tool
 
-A lightweight Python-based **system-monotoring-tool** that checks the current health of CPU, RAM, and disk usage of a system.
+## Project Overview
 
-The tool generates a timestamped health report, displays the results in the terminal, identifies high resource usage, and saves the report to a local log file.
+The **System Health Monitoring Tool** is a Python-based application that monitors the health of a computer system by collecting CPU, RAM, and Disk usage.
+
+It uses the `psutil` library to collect real-time system resource information and displays the results through an interactive dashboard built with Streamlit.
+
+The tool also checks resource usage against predefined warning thresholds and displays system health status. Additionally, it shows the top 5 running processes based on CPU usage.
 
 ## Features
 
-- Monitor CPU usage
-- Monitor RAM usage
-- Monitor Disk usage
-- Display resource usage in percentage
-- Show warnings when usage reaches the configured threshold
-- Generate timestamped server health reports
-- Save reports automatically to `system_health.log`
-- Supports Windows and Linux system drive detection
-- Lightweight and easy to run from the command line
+- **CPU Monitoring:** Displays current CPU usage percentage.
+- **RAM Monitoring:** Tracks memory utilization.
+- **Disk Monitoring:** Displays disk space usage.
+- **Warning Thresholds:** Uses an 80% threshold for CPU, RAM, and Disk.
+- **System Health Status:** Displays whether resource usage is normal or high.
+- **Top 5 Running Processes:** Shows the five processes with the highest CPU usage.
+- **Timestamp:** Displays the last updated date and time.
+- **Interactive Dashboard:** Presents system information using Streamlit.
 
 ## Technologies Used
 
-- Python
-- psutil
-- datetime
-- pathlib
-- os
+- **Python** – Main programming language.
+- **Streamlit** – Used to create the interactive dashboard.
+- **Psutil** – Used to collect system resource and process information.
+- **OS Module** – Used to identify the system drive.
+- **Datetime** – Used to display the current timestamp.
 
 ## Project Structure
 
 ```text
-SystemMonitoringTool/
+System-Health-Monitoring-Tool/
 │
 ├── main.py
-├── system_health.log
-└── README.md
+├── README.md
 ```
 
-> `system_health.log` is created automatically after the program runs.
+## Installation and Setup
 
-## Requirements
-
-- Python 3.x
-- psutil
-
-## Installation
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
-cd SystemMonitoringTool
+git clone https://github.com/jasleenkaur707/SYSTEM-MONOTORING-TOOL.git
 ```
 
-### 2. Install the required dependency
+### 2. Navigate to the Project Folder
 
 ```bash
-pip install psutil
+cd System-Health-Monitoring-Tool
 ```
 
-## How to Run
+### 3. Create a Virtual Environment
 
 ```bash
-python main.py
+python -m venv venv
 ```
 
-The program collects the current CPU, RAM, and disk usage and displays a health report in the terminal.
+### 4. Activate the Virtual Environment
 
-Example:
+**Windows PowerShell:**
 
-```text
-Server Health Report - 2026-09-24 17:00:00 IST
-CPU Usage: 35.2% - OK: CPU usage is normal.
-RAM Usage: 62.4% - OK: RAM usage is normal.
-Disk Usage: 71.5% - OK: Disk usage is normal.
-
-Report saved to: server_health.log
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-## Monitoring Threshold
+**Windows Command Prompt:**
 
-The project uses an **80% warning threshold** for CPU, RAM, and disk usage.
-
-```python
-CPU_WARNING_THRESHOLD = 80
-MEMORY_WARNING_THRESHOLD = 80
-DISK_WARNING_THRESHOLD = 80
+```cmd
+venv\Scripts\activate
 ```
 
-If a resource reaches or exceeds the threshold, the tool reports:
+### 5. Install Required Libraries
 
-```text
-WARNING: CPU usage is high!
+```bash
+pip install streamlit psutil
 ```
 
-Otherwise:
+### 6. Run the Application
 
-```text
-OK: CPU usage is normal.
+```bash
+streamlit run main.py
 ```
+
+The dashboard will open in your web browser.
+
+## Warning Thresholds
+
+The tool uses predefined warning thresholds to identify high resource utilization.
+
+| Resource | Warning Threshold |
+|---|---:|
+| CPU Usage | 80% |
+| RAM Usage | 80% |
+| Disk Usage | 80% |
+
+- **Below 80%:** Displays OK status.
+- **80% or above:** Displays WARNING status.
 
 ## How It Works
 
-### CPU Monitoring
+1. The application collects CPU, RAM, and Disk usage using `psutil`.
+2. It records the current date and time.
+3. It compares resource usage against predefined warning thresholds.
+4. It displays resource utilization using Streamlit metrics and progress bars.
+5. It displays system health status for each resource.
+6. It collects running process information and identifies the top 5 processes based on CPU usage.
 
-CPU usage is measured over a one-second interval using `psutil`.
+## Python Concepts Used
 
-### RAM Monitoring
+- Functions
+- Conditional Statements
+- Loops
+- Lists and Dictionaries
+- Exception Handling
+- Modules and Libraries
+- Sorting using `sort()`
+- List Slicing
 
-The tool obtains the current RAM utilization percentage using `psutil.virtual_memory()`.
+## Challenges Faced
 
-### Disk Monitoring
+During development, I worked on understanding how to:
 
-The main system drive is monitored.
+- Collect system resource information using `psutil`.
+- Identify CPU, RAM, and Disk utilization.
+- Implement warning thresholds for system resources.
+- Handle process-related exceptions such as `NoSuchProcess` and `AccessDenied`.
+- Retrieve and sort running processes based on CPU usage.
+- Display system information using Streamlit components.
+- Set up and run the application inside a Python virtual environment.
 
-- On Windows, the `SystemDrive` environment variable is used.
-- On Linux, the root directory `/` is monitored.
+## Future Improvements
 
-### Health Status
-
-Each metric is compared with its configured warning threshold.
-
-```text
-Usage >= Threshold
-        ↓
-     WARNING
-
-Usage < Threshold
-        ↓
-       OK
-```
-
-## Log File
-
-After each execution, the generated health report is appended to:
-
-```text
-system_health.log
-```
-
-The log contains the timestamp, CPU usage, RAM usage, disk usage, and corresponding health status.
-
-## Main Functions
-
-| Function | Purpose |
-|---|---|
-| `get_cpu_usage()` | Gets CPU usage percentage |
-| `get_memory_usage()` | Gets RAM usage percentage |
-| `get_disk_usage()` | Gets disk usage percentage |
-| `check_status()` | Checks whether resource usage is normal or high |
-| `collect_health_report()` | Collects metrics and creates the report |
-| `save_report()` | Saves the report to the log file |
-| `main()` | Runs the monitoring process |
-
-## Project Workflow
-
-```text
-Start
-  │
-  ▼
-Collect CPU Usage
-  │
-  ▼
-Collect RAM Usage
-  │
-  ▼
-Collect Disk Usage
-  │
-  ▼
-Compare With 80% Threshold
-  │
-  ▼
-Generate Health Report
-  │
-  ├──────────────► Display Report
-  │
-  └──────────────► Save Report
-                         │
-                         ▼
-                 system_health.log
-```
-
-## Use Cases
-
-This tool can be used for:
-
-- Basic system health checking
-- System resource monitoring
-- Learning Python system administration
-- Understanding the `psutil` library
-- Creating a foundation for a larger monitoring system
-
-## Limitations
-
-The current version is a lightweight command-line monitoring tool. It performs a health check when the program is executed and does not currently provide:
-
-- A graphical user interface
-- A web dashboard
-- Continuous background monitoring
-- Email/SMS notifications
-- Historical graphs
-- Process-level monitoring
-
-## Future Enhancements
-
-Possible improvements include:
-
-- Real-time continuous monitoring
-- GUI dashboard using Tkinter
-- Web dashboard using Flask
-- CPU/RAM/Disk usage graphs
-- Process monitoring
-- Email notifications for high usage
-- Configurable warning thresholds
-- Database-based historical monitoring
-- Automatic scheduled health checks
-
-## License
-
-This project is intended for educational and development purposes.
+- Add automatic dashboard refresh.
+- Generate system health reports.
+- Add email notifications when resource usage becomes high.
+- Improve process monitoring with additional resource details.
 
 ## Author
 
 **Jasleen Kaur**
 
-GitHub: [jasleenkaur707](https://github.com/jasleenkaur707)
+B.Tech – Computer Science and Engineering  
+Specialization: Cyber Security and Internet of Things
