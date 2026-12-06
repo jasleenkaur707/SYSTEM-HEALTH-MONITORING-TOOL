@@ -41,7 +41,7 @@ System-Health-Monitoring-Tool/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/jasleenkaur707/SYSTEM-MONOTORING-TOOL.git
+git clone https://github.com/jasleenkaur707/SYSTEM-HEALTH-MONITORING-TOOL.git
 ```
 
 ### 2. Navigate to the Project Folder
